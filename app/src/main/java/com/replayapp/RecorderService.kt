@@ -542,10 +542,9 @@ class RecorderService : Service() {
                 } else if (aFmt == null) {
                     toast("Guardado sin audio: el codificador no recibió sonido")
                 } else {
-                    toast("Guardado sin audio: no se captó sonido en ese tramo")
-                }
-                }
-            } catch (e: Exception) {
+                    toast("Guardado sin audio: no se captó sonido en ese tramo") 
+                } 
+              } catch (e: Exception) {
                 toast("Error al guardar: " + e.message)
             }
         }.start()
