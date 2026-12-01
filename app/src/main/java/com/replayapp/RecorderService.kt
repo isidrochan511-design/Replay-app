@@ -535,10 +535,15 @@ class RecorderService : Service() {
                 muxer.stop()
                 muxer.release()
                 pfd.close()
-                if (audioTrack >= 0) {
+                                if (audioTrack >= 0) {
                     toast("Guardado en Movies/Replay")
+                } else if (audioRecord == null) {
+                    toast("Guardado sin audio: no arrancó la captura de audio")
+                } else if (aFmt == null) {
+                    toast("Guardado sin audio: el codificador no recibió sonido")
                 } else {
-                    toast("Guardado en Movies/Replay (sin audio)")
+                    toast("Guardado sin audio: no se captó sonido en ese tramo")
+                }
                 }
             } catch (e: Exception) {
                 toast("Error al guardar: " + e.message)
